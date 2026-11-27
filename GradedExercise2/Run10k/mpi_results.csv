@@ -1,4 +1,4 @@
-Processes,Initialization_Time,Computation_Time,Communication_Time,Reduction_Time,Total_Time
+Processes,Initialization_Time,Calculation_Time,Communication_Time,Reduction_Time,Total_Time
 1,0.010092,24.304281,0.000864,0.000936,24.316848
 2,0.012464,12.152153,0.039108,0.000499,12.204918
 4,0.009054,6.102671,0.118165,0.000345,6.230905
