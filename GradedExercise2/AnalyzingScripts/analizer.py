@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 # Define the list of MPI processes
 mpi_values = [1, 2, 4, 8, 16, 32, 64, 128]
-directory = "../RunClean"
+directory = "../Run"
 data = []
 
 

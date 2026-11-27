@@ -10,9 +10,10 @@ csv_filename = "../Run/mpi_results.csv"
 # Define CSV columns
 headers = [
     "Processes",
-    "Output_Norm",
+    # "Output_Norm",
     "Initialization_Time",
     "Calculation_Time",
+    "Communication_Time",
     "Reduction_Time",
     "Total_Time"
 ]
@@ -31,19 +32,21 @@ for i in mpi_values:
         content = f.read()
 
     # Extract metrics using regular expressions
-    norm_match = re.search(r"Norm of the output vector is\s*:\s*([-\d.]+)", content)
-    init_match = re.search(r"Average .*inti{0,2}ialization time per rank:\s*([-\d.]+)", content, re.IGNORECASE)
-    calc_match = re.search(r"Average calculation time per rank\s*:\s*([-\d.]+)", content)
-    red_match = re.search(r"Average reduction time per rank\s*:\s*([-\d.]+)", content)
+    # norm_match = re.search(r"Norm of the output vector is\s*:\s*([-\d.]+)", content)
+    init_match = re.search(r"Average intiialization time per rank:\s*([-\d.]+)", content, re.IGNORECASE)
+    calc_match = re.search(r"Average computation time per rank:\s*([-\d.]+)", content)
+    comm_match = re.search(r"Average communication time per rank:\s*([-\d.]+)", content)
+    red_match = re.search(r"Average reduction time per rank:\s*([-\d.]+)", content)
     total_match = re.search(r"Average Total time per rank\s*:\s*([-\d.]+)", content)
 
-    norm = float(norm_match.group(1)) if norm_match else "N/A"
+    # norm = float(norm_match.group(1)) if norm_match else "N/A"
     init = float(init_match.group(1)) if init_match else "N/A"
     calc = float(calc_match.group(1)) if calc_match else "N/A"
+    comm = float(comm_match.group(1)) if comm_match else "N/A"
     red = float(red_match.group(1)) if red_match else "N/A"
     total = float(total_match.group(1)) if total_match else "N/A"
 
-    rows.append([i, norm, init, calc, red, total])
+    rows.append([i, init, calc, comm, red, total])
 
 # Write data to a CSV file
 with open(csv_filename, mode="w", newline="") as csv_file:
