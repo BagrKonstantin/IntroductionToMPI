@@ -39,7 +39,7 @@ To successfully compile and run this program, you need:
 To compile the code locally on a workstation or a node with an MPI wrapper installed, run the following command in your terminal:
 
 ```bash
-mpicc -o HW2_IMPI.exe HW2_IMPI.c -lm
+mpicc -o HW2_IMPI HW2_IMPI.c -lm
 ```
 
 *Note: Ensure that your `mpicc` compiler wrapper is properly installed and exposed in your system's `PATH`.
@@ -64,7 +64,7 @@ To compile the code on the AION cluster:
 You can run the compiled executable using `mpirun` or `mpiexec`. For example, to run across 4 MPI processes:
 
 ```bash
-mpirun -n 4 ./HW2_IMPI.exe
+mpirun -n 4 ./HW2_IMPI
 ```
 
 ### Running on AION via Slurm

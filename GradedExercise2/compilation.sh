@@ -1,2 +1,2 @@
 module load toolchain/foss
-mpicc -o HW2_IMPI.exe HW2_IMPI.c -lm
+mpicc -o HW2_IMPI HW2_IMPI.c -lm
